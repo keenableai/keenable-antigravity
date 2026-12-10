@@ -16,7 +16,8 @@ read a page with the keenable-fetch skill when they don't.
   and Vue performance", not "React vs Vue".
 - The objective is 2-3 plain sentences: the facts a useful page would state, the
   task context the query leaves out, which sources count, and what is already
-  known or still open. Don't paste the conversation into it.
+  known or still open. Don't paste the conversation into it: it is sent to
+  Keenable with the query, so leave out personal or confidential details.
 - Split a broad or multi-part question into several focused searches rather
   than one wide query.
 
