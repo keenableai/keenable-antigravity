@@ -1,11 +1,12 @@
 # Keenable plugin for Antigravity and Gemini CLI
 
-Search the web and read pages as clean markdown from Google Antigravity or Gemini
-CLI with [Keenable](https://keenable.ai), a web search engine built for AI agents.
-**Keyless:** no signup and no API key.
+Search the web, read pages as clean markdown and watch topics from Google
+Antigravity or Gemini CLI with [Keenable](https://keenable.ai), a web search
+engine built for AI agents. **Search and fetch are keyless:** no signup and no
+API key. Monitors need a Keenable API key.
 
-The plugin connects your agent to Keenable's hosted MCP server and adds a skill
-for everyday web lookups.
+The plugin connects your agent to Keenable's hosted MCP server and adds skills
+for searching, reading pages and watching topics.
 
 ## Install
 
@@ -39,7 +40,7 @@ gemini extensions install https://github.com/keenableai/keenable-antigravity
 
 **MCP server only**
 
-To connect the tools without the skill, add this to
+To connect the tools without the skills, add this to
 `~/.gemini/config/mcp_config.json` (Antigravity):
 
 ```json
@@ -59,13 +60,16 @@ Then ask something that needs the live web.
 | Tool | What it does |
 |---|---|
 | `search_web_pages` | Ranked web results with an excerpt of each page, narrowed by site or publication date when needed. Optional `objective` (up to 1,000 characters) says what the search is for; Keenable ranks results by `query` and `objective` together. |
-| `fetch_page_content` | Any URL as clean markdown, or only the part an extraction prompt asks for. |
+| `fetch_page_content` | Up to 20 URLs per call (10 without a key) as clean markdown, or only the part an extraction prompt asks for. |
+| `create_monitor`, `list_monitors`, `get_monitor`, `update_monitor`, `trigger_monitor`, `delete_monitor`, `restore_monitor`, `get_deliveries` | Live Monitors: standing searches whose new matching pages arrive as deliveries. Listed only on a server added with an API key (below). |
 
-## Skill
+## Skills
 
 | Skill | What it does |
 |---|---|
-| `keenable-web` | Everyday web lookups: when to search, when to read a page, how to cite. |
+| `keenable-search` | Web searches: writing the query and objective, date and site filters, citing. |
+| `keenable-fetch` | Reading pages: batching URLs, extraction prompts, live reads. |
+| `keenable-monitors` | Watching a topic: reusing or creating a monitor, schedules, reading deliveries. Needs the keyed server. |
 
 ## Example prompts
 
@@ -84,11 +88,11 @@ Research the leading agent observability tools and compare them in a table,
 with a source for every claim.
 ```
 
-## Higher rate limits
+## Monitors and higher rate limits
 
 The plugin sends no credentials, so it runs on Keenable's shared public tier
-([rate limits](https://docs.keenable.ai/rate-limits)). To use your own Keenable
-account, get an API key from the [console](https://app.keenable.ai/console) and
+([rate limits](https://docs.keenable.ai/rate-limits)) and has no monitor tools.
+To use your own Keenable account, with its limits and Live Monitors, get an API key from the [console](https://app.keenable.ai/console) and
 add the server with it in `~/.gemini/config/mcp_config.json`:
 
 ```json
@@ -104,14 +108,16 @@ add the server with it in `~/.gemini/config/mcp_config.json`:
 }
 ```
 
-The skill works with either server.
+The search and fetch skills work with either server; the monitors skill needs the
+keyed one.
 
 ## Data and security
 
 The plugin talks only to `https://api.keenable.ai/mcp-public` over HTTPS. Search
-queries, the optional search `objective` and requested URLs are sent to Keenable, along with an
+queries, the optional search `objective`, requested URLs and, on the keyed server,
+monitor settings are sent to Keenable, along with an
 `X-Keenable-Title` header (`antigravity` or `gemini-cli`) that identifies the
-plugin's traffic. It sends no credentials, runs no local code or shell commands,
+plugin's traffic. It sends no credentials unless you add the keyed server, runs no local code or shell commands,
 and reads no local files. See the [privacy policy](https://keenable.ai/privacy).
 
 ## Resources
